@@ -14,7 +14,8 @@ Deterministic Pairwise Anti-Collusion Quadratic Funding, Block-Height Conviction
 - **Live Web App & Simulator:** https://seedsquare.vercel.app
 - **GitHub Repository:** https://github.com/panzauto46-bot/seedsquare
 - **Live Onyx Realm Hub (`gnoweb`):** https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare
-- **Live Pilot Round #1 + SVG Chart:** https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/1
+- **Live Pilot Round #1 (Open) + SVG Chart:** https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/1
+- **Settled Round #2 (Finalized & Claimed Payout):** https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/2
 - **On-Chain SVG Badges (`seedbadge`):** https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge
 - **Agent Spec (`llms.txt`):** https://seedsquare.vercel.app/llms.txt
 

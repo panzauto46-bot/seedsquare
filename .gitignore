@@ -4,6 +4,7 @@ web/dist/
 web/.vite/
 video/node_modules/
 video/out/
+video/public/bgm.wav
 *.tsbuildinfo
 
 # Local secrets & environment

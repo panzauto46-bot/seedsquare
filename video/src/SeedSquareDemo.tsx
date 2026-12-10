@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
   Img,
   Sequence,
   interpolate,
@@ -10,6 +11,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { BrandMark } from "./components/BrandMark";
+import { SubtitleBar } from "./components/SubtitleBar";
 
 const FONT_SANS = '"Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, sans-serif';
 const FONT_DISPLAY = '"Bricolage Grotesque", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif';
@@ -35,7 +37,7 @@ const SceneFrame: React.FC<{
         color: "#09090B",
         fontFamily: FONT_SANS,
         opacity: Math.min(fadeIn, fadeOut),
-        padding: "72px 110px",
+        padding: "56px 104px 124px 104px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -637,6 +639,15 @@ const ClosingScene: React.FC = () => {
 export const SeedSquareDemo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#FAFAFA" }}>
+      <Audio
+        src={staticFile("bgm.wav")}
+        volume={(f) =>
+          interpolate(f, [0, 45, 2745, 2850], [0, 0.42, 0.42, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })
+        }
+      />
       <Sequence from={0} durationInFrames={300}>
         <IntroScene />
       </Sequence>
@@ -655,6 +666,7 @@ export const SeedSquareDemo: React.FC = () => {
       <Sequence from={2520} durationInFrames={330}>
         <ClosingScene />
       </Sequence>
+      <SubtitleBar />
     </AbsoluteFill>
   );
 };

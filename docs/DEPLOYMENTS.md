@@ -51,5 +51,7 @@ Deploy the four modules in strict dependency order so imports resolve on-chain:
 | `seedsquare` Realm | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare` | `dzmPCT8Sm+w/vGodtSaC+An9R4Bg5UldmBV5j+zQvzs=` (Block `1766960`) |
 | `seedbadge` Realm | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge` | `B4xIczaUGdjbpvwyyw/Ugc6hmhj/ThAVdlDjsA6KRpk=` (Block `1766962`) |
 | Live Round #1 (`CreateRound`) | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/1` | `c01Ha0hEmNhFs6FDSB9C51gPRVgNhYFq6Z4YC7pLje0=` (Block `1766984`) |
+| Live Round #2 (`FinalizeRound` & `ClaimPayout`) | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/2` | `6OXu+Y2XiwKjenkdI7KZa1av6ThPuuJWK9wDmx9FUoU=` / `Dw0SfvkFxI7kgJndyZrPoHrOaH/xfezjnWjntC0V0XE=` (Blocks `1767748–1767749`) |
 | Contributor SVG Badge #1 | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge` | `GNdaA/G01BhMZss+VAU744EilwBfEjyT3j+K1u60OGg=` (Block `1767005`) |
+| Funded Builder SVG Badge #2 | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge` | `MMUMcPOh2bj50yUUpKcbBwjOxo/HZxj2Ot43nf2Abjc=` (Block `1767750`) |
 | Web App Deployment | `https://seedsquare.vercel.app` | Live (Vercel `READY`) |
