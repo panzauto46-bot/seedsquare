@@ -37,7 +37,7 @@ export default function App() {
       const addr = await connectAdena();
       setWalletAddress(addr);
     } catch (err) {
-      setWalletError(err instanceof Error ? err.message : "Failed to connect Adena.");
+      setWalletError(err instanceof Error ? err.message : "Failed to connect wallet.");
     }
   };
 
@@ -59,7 +59,7 @@ export default function App() {
 
   const handleFinalize = async (roundId: number) => {
     if (!walletAddress) {
-      throw new Error("Connect Adena Wallet first.");
+      throw new Error("Connect your wallet first.");
     }
     const hash = await callRealmMethod({
       caller: walletAddress,
@@ -74,7 +74,7 @@ export default function App() {
   const activeRound = rounds.find((r) => r.id === selectedRoundId) ?? rounds[0];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen bg-[#FAFAF9] text-[#111827]">
       <Navbar
         route={route}
         onNavigate={setRoute}
@@ -83,9 +83,9 @@ export default function App() {
         onConnectWallet={handleConnect}
       />
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
         {walletError && (
-          <div className="mb-6 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs text-[#92400E]">
+          <div className="mb-6 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs text-[#92400E]">
             {walletError}
           </div>
         )}
@@ -93,7 +93,6 @@ export default function App() {
         {route === "home" && (
           <HomePage
             rounds={rounds}
-            chainSource={chainSource}
             onOpenRound={(id) => {
               setSelectedRoundId(id);
               setRoute("round");

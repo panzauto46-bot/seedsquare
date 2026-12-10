@@ -7,7 +7,10 @@ interface CreateManagePageProps {
   onRefreshRounds: () => void;
 }
 
+type ManageTab = "submit" | "create" | "claims";
+
 export function CreateManagePage({ walletAddress, onRefreshRounds }: CreateManagePageProps) {
+  const [tab, setTab] = useState<ManageTab>("submit");
   const [roundTitle, setRoundTitle] = useState("Onyx Builders Round");
   const [roundDesc, setRoundDesc] = useState("Pairwise QF public goods round on Gno.land.");
   const [poolGnot, setPoolGnot] = useState("100");
@@ -23,7 +26,7 @@ export function CreateManagePage({ walletAddress, onRefreshRounds }: CreateManag
 
   const runAction = async (funcName: string, args: string[], sendUgnot = 0) => {
     if (!walletAddress) {
-      setFeedback("Connect Adena Wallet first to broadcast transactions.");
+      setFeedback("Connect your wallet in the top bar first.");
       return;
     }
     try {
@@ -42,93 +45,127 @@ export function CreateManagePage({ walletAddress, onRefreshRounds }: CreateManag
   };
 
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold text-[#0F172A]">Round Organizer & Builder Portal</h1>
-        <p className="mt-1 text-sm text-[#475569]">
-          Create matching rounds, register candidate projects, approve entries, and claim finalized payouts via pull-escrow.
+    <div className="mx-auto max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-[#111827] sm:text-3xl">Launch or Manage</h1>
+        <p className="mt-1 text-sm text-[#4B5563]">
+          Submit your project for matching, start a new funding round, or claim finalized payouts.
         </p>
-      </header>
+      </div>
+
+      <div className="inline-flex rounded-full border border-[#E5E7EB] bg-[#FFFFFF] p-1">
+        {(
+          [
+            ["submit", "Submit project"],
+            ["create", "Start a round"],
+            ["claims", "Approvals & claims"],
+          ] as Array<[ManageTab, string]>
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTab(id)}
+            className={`min-h-[36px] rounded-full px-4 text-xs font-semibold transition-colors duration-150 ${
+              tab === id ? "bg-[#111827] text-white" : "text-[#4B5563] hover:text-[#111827]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       {feedback && (
-        <div className="break-all rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-3 font-mono text-xs text-[#0F172A]">
+        <div className="font-mono-num break-all rounded-xl border border-[#D1D5DB] bg-[#FFFFFF] px-4 py-3 text-xs text-[#111827]">
           {feedback}
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="space-y-3 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5">
-          <h2 className="text-base font-bold text-[#0F172A]">Create matching round</h2>
-          <input value={roundTitle} onChange={(e) => setRoundTitle(e.target.value)} placeholder="Round title" className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm" />
-          <input value={roundDesc} onChange={(e) => setRoundDesc(e.target.value)} placeholder="Short description" className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm" />
-          <div className="grid grid-cols-2 gap-3">
-            <input value={poolGnot} onChange={(e) => setPoolGnot(e.target.value)} placeholder="Pool (GNOT)" className="rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm" />
-            <input value={durationBlocks} onChange={(e) => setDurationBlocks(e.target.value)} placeholder="Duration blocks" className="rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm" />
+      {tab === "submit" && (
+        <section className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-6">
+          <h2 className="text-lg font-bold text-[#111827]">Submit your project</h2>
+          <label className="block text-xs font-medium text-[#374151]">
+            Round ID
+            <input value={regRoundId} onChange={(e) => setRegRoundId(e.target.value)} className="font-mono-num mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+          </label>
+          <label className="block text-xs font-medium text-[#374151]">
+            Project name (without &quot;Gno&quot; prefix)
+            <input value={projTitle} onChange={(e) => setProjTitle(e.target.value)} placeholder="e.g. Open Indexer Kit" className="mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+          </label>
+          <label className="block text-xs font-medium text-[#374151]">
+            One-line pitch
+            <input value={projSummary} onChange={(e) => setProjSummary(e.target.value)} placeholder="What does it solve for users?" className="mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+          </label>
+          <label className="block text-xs font-medium text-[#374151]">
+            Public repository
+            <input value={projRepo} onChange={(e) => setProjRepo(e.target.value)} className="mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+          </label>
+          <button
+            type="button"
+            onClick={() => runAction("RegisterProject", [regRoundId, walletAddress || "", projTitle, projSummary, projRepo])}
+            className="min-h-[42px] w-full rounded-full bg-[#0E7C66] px-5 text-sm font-semibold text-white active:scale-[0.96]"
+          >
+            Submit project
+          </button>
+        </section>
+      )}
+
+      {tab === "create" && (
+        <section className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-6">
+          <h2 className="text-lg font-bold text-[#111827]">Start a new funding round</h2>
+          <label className="block text-xs font-medium text-[#374151]">
+            Round title
+            <input value={roundTitle} onChange={(e) => setRoundTitle(e.target.value)} className="mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+          </label>
+          <label className="block text-xs font-medium text-[#374151]">
+            Description
+            <input value={roundDesc} onChange={(e) => setRoundDesc(e.target.value)} className="mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+          </label>
+          <div className="grid grid-cols-2 gap-4">
+            <label className="block text-xs font-medium text-[#374151]">
+              Matching pool (GNOT)
+              <input value={poolGnot} onChange={(e) => setPoolGnot(e.target.value)} className="font-mono-num mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+            </label>
+            <label className="block text-xs font-medium text-[#374151]">
+              Duration (blocks)
+              <input value={durationBlocks} onChange={(e) => setDurationBlocks(e.target.value)} className="font-mono-num mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+            </label>
           </div>
           <button
             type="button"
-            onClick={() =>
-              runAction(
-                "CreateRound",
-                [roundTitle, roundDesc, "1", durationBlocks, "5000", "10000000", "4000"],
-                Math.round(Number(poolGnot) * 1_000_000)
-              )
-            }
-            className="min-h-[40px] w-full rounded-lg bg-[#0E7C66] px-4 text-sm font-semibold text-white active:scale-[0.96]"
+            onClick={() => runAction("CreateRound", [roundTitle, roundDesc, "1", durationBlocks, "5000", "10000000", "4000"], Math.round(Number(poolGnot) * 1_000_000))}
+            className="min-h-[42px] w-full rounded-full bg-[#111827] px-5 text-sm font-semibold text-white active:scale-[0.96]"
           >
-            Create round
+            Create matching round
           </button>
         </section>
+      )}
 
-        <section className="space-y-3 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5">
-          <h2 className="text-base font-bold text-[#0F172A]">Register project</h2>
-          <input value={regRoundId} onChange={(e) => setRegRoundId(e.target.value)} placeholder="Round ID" className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm" />
-          <input value={projTitle} onChange={(e) => setProjTitle(e.target.value)} placeholder="Project title (no Gno prefix)" className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm" />
-          <input value={projSummary} onChange={(e) => setProjSummary(e.target.value)} placeholder="One-line summary" className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm" />
-          <input value={projRepo} onChange={(e) => setProjRepo(e.target.value)} placeholder="Public repository URL" className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm" />
-          <button
-            type="button"
-            onClick={() =>
-              runAction("RegisterProject", [regRoundId, walletAddress || "", projTitle, projSummary, projRepo])
-            }
-            className="min-h-[40px] w-full rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white active:scale-[0.96]"
-          >
-            Register project
-          </button>
+      {tab === "claims" && (
+        <section className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-6">
+          <h2 className="text-lg font-bold text-[#111827]">Approve projects or claim payouts</h2>
+          <div className="grid grid-cols-2 gap-4">
+            <label className="block text-xs font-medium text-[#374151]">
+              Round ID
+              <input value={claimRoundId} onChange={(e) => setClaimRoundId(e.target.value)} className="font-mono-num mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+            </label>
+            <label className="block text-xs font-medium text-[#374151]">
+              Project ID
+              <input value={claimProjectId} onChange={(e) => setClaimProjectId(e.target.value)} className="font-mono-num mt-1 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm" />
+            </label>
+          </div>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <button type="button" onClick={() => runAction("ApproveProject", [claimRoundId, claimProjectId, "true"])} className="min-h-[40px] rounded-full border border-[#D1D5DB] px-4 text-sm font-semibold text-[#111827] active:scale-[0.96]">
+              Approve project
+            </button>
+            <button type="button" onClick={() => runAction("ClaimPayout", [claimRoundId, claimProjectId])} className="min-h-[40px] rounded-full bg-[#0E7C66] px-5 text-sm font-semibold text-white active:scale-[0.96]">
+              Claim grant
+            </button>
+            <button type="button" onClick={() => runAction("ClaimOrganizerRemainder", [claimRoundId])} className="min-h-[40px] rounded-full border border-[#D1D5DB] px-4 text-sm font-semibold text-[#374151] active:scale-[0.96]">
+              Claim remainder
+            </button>
+          </div>
         </section>
-      </div>
-
-      <section className="flex flex-wrap items-end gap-3 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5">
-        <div>
-          <label className="block text-xs font-medium text-[#64748B]">Round ID</label>
-          <input value={claimRoundId} onChange={(e) => setClaimRoundId(e.target.value)} className="mt-1 w-28 rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm" />
-        </div>
-        <div>
-          <label className="block text-xs font-medium text-[#64748B]">Project ID</label>
-          <input value={claimProjectId} onChange={(e) => setClaimProjectId(e.target.value)} className="mt-1 w-28 rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm" />
-        </div>
-        <button
-          type="button"
-          onClick={() => runAction("ApproveProject", [claimRoundId, claimProjectId, "true"])}
-          className="min-h-[40px] rounded-lg border border-[#CBD5E1] px-4 text-sm font-semibold text-[#0F172A] active:scale-[0.96]"
-        >
-          Approve project
-        </button>
-        <button
-          type="button"
-          onClick={() => runAction("ClaimPayout", [claimRoundId, claimProjectId])}
-          className="min-h-[40px] rounded-lg bg-[#0E7C66] px-4 text-sm font-semibold text-white active:scale-[0.96]"
-        >
-          Claim grant
-        </button>
-        <button
-          type="button"
-          onClick={() => runAction("ClaimOrganizerRemainder", [claimRoundId])}
-          className="min-h-[40px] rounded-lg border border-[#CBD5E1] px-4 text-sm font-semibold text-[#334155] active:scale-[0.96]"
-        >
-          Claim remainder
-        </button>
-      </section>
+      )}
     </div>
   );
 }
