@@ -47,4 +47,4 @@ Deploy the four modules in strict dependency order so imports resolve on-chain:
 | `svgchart` Package | `https://onyx.testnets.gno.land/p/<namespace>/svgchart` | `_Pending faucet broadcast_` |
 | `seedsquare` Realm | `https://onyx.testnets.gno.land/r/<namespace>/seedsquare` | `_Pending faucet broadcast_` |
 | `seedbadge` Realm | `https://onyx.testnets.gno.land/r/<namespace>/seedbadge` | `_Pending faucet broadcast_` |
-| Web App Deployment | `_Pending static host (Vercel ready via vercel.json)_` | N/A |
+| Web App Deployment | `https://seedsquare.vercel.app` | Live (Vercel `READY`) |
