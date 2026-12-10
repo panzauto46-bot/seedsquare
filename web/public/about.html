@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="About SeedSquare — Deterministic Pairwise Anti-Collusion Quadratic Funding on Gno.land Onyx Testnet." />
+    <title>About — SeedSquare</title>
+    <link rel="canonical" href="https://seedsquare.vercel.app/about" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      body{font-family:system-ui,-apple-system,sans-serif;background:#FAFAFA;color:#09090B;margin:0;padding:48px 20px;line-height:1.65;}
+      main{max-width:720px;margin:0 auto;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:20px;padding:32px;}
+      a{color:#09090B;}
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>About SeedSquare</h1>
+      <p>SeedSquare is a composable quadratic funding and public-goods capital allocation protocol built for the Gno.land ecosystem on the Onyx Testnet (<code>onyx-1</code>).</p>
+      <h2>How Anti-Collusion Works On-Chain</h2>
+      <p>Traditional grant pools either reward large capital holders linearly or break under Sybil and collusion clusters under standard quadratic funding. SeedSquare executes pure integer Pairwise-Bounded Quadratic Funding (<code>p/qfmath</code>) combined with deterministic block-height conviction weights so grassroots community contributions outperform single-whale and coordinated pair attacks.</p>
+      <h2>Composable Four-Module Architecture</h2>
+      <p>Every allocation calculation, escrow transfer, Checks-Effects-Interactions pull payout, and SVG chart rendering runs inside verifiable Gno modules (<code>p/qfmath</code>, <code>p/svgchart</code>, <code>r/seedsquare</code>, and <code>r/seedbadge</code>). Developers can import <code>qfmath</code> and <code>svgchart</code> directly in their own Gno realms.</p>
+      <p><a href="/">Back to SeedSquare Hub</a> · <a href="/llms.txt">Agent Spec (llms.txt)</a></p>
+    </main>
+  </body>
+</html>

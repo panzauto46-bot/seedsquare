@@ -5,7 +5,7 @@ import { HowItWorksModal } from "./components/HowItWorksModal";
 import { fetchAllRounds } from "./chain/onyxRpcClient";
 import { PREVIEW_ROUND_SNAPSHOT, type RoundSnapshot } from "./domain/presets";
 import { callRealmMethod, connectAdena } from "./wallet/adenaWallet";
-import { ONYX_NETWORK } from "./config/network";
+import { buildGnowebUrl, ONYX_NETWORK } from "./config/network";
 import { HomePage } from "./pages/HomePage";
 import { RoundDetailPage } from "./pages/RoundDetailPage";
 import { SimulatorPage } from "./pages/SimulatorPage";
@@ -85,7 +85,7 @@ export default function App() {
         onConnectWallet={handleConnect}
       />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-6 sm:px-6">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-4 sm:px-6">
         {walletError && (
           <div className="mb-4 rounded-2xl border border-[#09090B] bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#09090B]">
             {walletError}
@@ -102,6 +102,54 @@ export default function App() {
           onOpenHowItWorks={() => setActiveModal("how")}
         />
       </main>
+
+      <footer className="border-t border-[#E4E4E7] bg-[#FAFAFA]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[#71717A] sm:px-6">
+          <span>SeedSquare · Gno.land Onyx Testnet (onyx-1)</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={buildGnowebUrl(ONYX_NETWORK.seedsquareRealmPath)}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#52525B] transition-colors hover:text-[#09090B]"
+            >
+              Onyx Hub (gnoweb)
+            </a>
+            <a
+              href={buildGnowebUrl(ONYX_NETWORK.seedsquareRealmPath, "round/1")}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#52525B] transition-colors hover:text-[#09090B]"
+            >
+              On-Chain SVG
+            </a>
+            <a
+              href={buildGnowebUrl(ONYX_NETWORK.seedbadgeRealmPath)}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#52525B] transition-colors hover:text-[#09090B]"
+            >
+              Badges
+            </a>
+            <a
+              href="./llms.txt"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#52525B] transition-colors hover:text-[#09090B]"
+            >
+              llms.txt
+            </a>
+            <a
+              href="https://github.com/panzauto46-bot/seedsquare"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#52525B] transition-colors hover:text-[#09090B]"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+      </footer>
 
       <ModalShell
         open={activeModal === "how"}

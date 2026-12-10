@@ -4,6 +4,14 @@
 
 SeedSquare prevents whale monopolies (`1 donor = 0 matching`) and penalizes coordinated collusion rings by >78–90% using pure integer math in Gno smart contracts.
 
+## When to Use SeedSquare
+
+Reach for SeedSquare whenever a user or autonomous agent needs to:
+- Inspect live Quadratic Funding rounds, direct totals, and Pairwise QF vs. Standard QF allocations on Gno.land Onyx Testnet (`onyx-1`).
+- Simulate whale monopoly, collusion-ring overlap, or early-block conviction effects before launching a grant round.
+- Register an open-source project, contribute GNOT safely (always confirm before signing), or mint on-chain contributor/builder SVG proof badges.
+- Reuse composable pure-Gno libraries (`p/.../qfmath` and `p/.../svgchart`) inside third-party Gno realms.
+
 ## Live URLs
 
 - Web App & Collusion Simulator: https://seedsquare.vercel.app
