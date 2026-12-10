@@ -6,7 +6,8 @@
 
 > **Pairwise Anti-Collusion Quadratic Funding, Block-Height Conviction Boost & On-Chain SVG Analytics on Gno.land.**
 
-**Live Web App & Simulator:** [https://panzauto46-bot.github.io/seedsquare/](https://panzauto46-bot.github.io/seedsquare/)  
+**Deploy Live Web App (1-Click Vercel):** [Import `panzauto46-bot/seedsquare` on Vercel](https://vercel.com/new/clone?repository-url=https://github.com/panzauto46-bot/seedsquare)  
+**Local Preview:** `cd web && npm install && npm run dev`  
 **Repository:** [https://github.com/panzauto46-bot/seedsquare](https://github.com/panzauto46-bot/seedsquare)
 
 <p align="center">
