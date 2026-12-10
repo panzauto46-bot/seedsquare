@@ -39,12 +39,17 @@ Deploy the four modules in strict dependency order so imports resolve on-chain:
 
 ---
 
-## Verified On-Chain Record (Fill After Broadcasting Faucet-Funded Tx)
+## Verified On-Chain Record (Live on Onyx Testnet `onyx-1`)
 
-| Artifact | Path / URL | Transaction Hash |
+**Deployed Namespace:** `g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh`  
+**Live Donor Address:** `g1dflnw8rkgazc07zla0rxtqpzhpmm2y8yerstmj`
+
+| Artifact | Path / URL | Transaction Hash / Status |
 | :--- | :--- | :--- |
-| `qfmath` Package | `https://onyx.testnets.gno.land/p/<namespace>/qfmath` | `_Pending faucet broadcast_` |
-| `svgchart` Package | `https://onyx.testnets.gno.land/p/<namespace>/svgchart` | `_Pending faucet broadcast_` |
-| `seedsquare` Realm | `https://onyx.testnets.gno.land/r/<namespace>/seedsquare` | `_Pending faucet broadcast_` |
-| `seedbadge` Realm | `https://onyx.testnets.gno.land/r/<namespace>/seedbadge` | `_Pending faucet broadcast_` |
+| `qfmath` Package | `https://onyx.testnets.gno.land/p/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/qfmath` | `EAA6nHvNMWEnZmfbHllxIRbb2s/1J1Yj7gApeV6sCc0=` (Block `1766948`) |
+| `svgchart` Package | `https://onyx.testnets.gno.land/p/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/svgchart` | `rddTo+zaiId9w+E7GchXwZ5X/vM5/Bv5tteldRPB7w0=` (Block `1766958`) |
+| `seedsquare` Realm | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare` | `dzmPCT8Sm+w/vGodtSaC+An9R4Bg5UldmBV5j+zQvzs=` (Block `1766960`) |
+| `seedbadge` Realm | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge` | `B4xIczaUGdjbpvwyyw/Ugc6hmhj/ThAVdlDjsA6KRpk=` (Block `1766962`) |
+| Live Round #1 (`CreateRound`) | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/1` | `c01Ha0hEmNhFs6FDSB9C51gPRVgNhYFq6Z4YC7pLje0=` (Block `1766984`) |
+| Contributor SVG Badge #1 | `https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge` | `GNdaA/G01BhMZss+VAU744EilwBfEjyT3j+K1u60OGg=` (Block `1767005`) |
 | Web App Deployment | `https://seedsquare.vercel.app` | Live (Vercel `READY`) |
