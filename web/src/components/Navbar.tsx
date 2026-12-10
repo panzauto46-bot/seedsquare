@@ -1,5 +1,6 @@
-import { Sprout, Wallet } from "lucide-react";
+import { Wallet } from "lucide-react";
 import { shortAddress } from "../domain/formatGnot";
+import { BrandLogo } from "./BrandLogo";
 
 export type ActiveModal = "none" | "how" | "round" | "simulator" | "manage" | "badges";
 
@@ -33,9 +34,7 @@ export function Navbar({
           onClick={() => onOpenModal("none")}
           className="flex min-h-[38px] items-center gap-2.5 text-left transition-opacity duration-150 hover:opacity-80"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#09090B] text-white">
-            <Sprout className="h-4 w-4" strokeWidth={2} />
-          </span>
+          <BrandLogo className="h-8 w-8 shrink-0 text-[#09090B]" />
           <span className="text-base font-extrabold tracking-tight text-[#09090B]">SeedSquare</span>
         </button>
 
