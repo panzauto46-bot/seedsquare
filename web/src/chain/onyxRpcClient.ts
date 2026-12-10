@@ -54,6 +54,26 @@ function parseGnoUintResult(raw: string): number {
 }
 
 async function abciQuery(path: string, queryData: string): Promise<string> {
+  const b64Query = encodeBase64(queryData);
+
+  if (typeof window !== "undefined" && window.location.protocol === "https:") {
+    const proxyRes = await fetch(
+      `/api/onyx-rpc?path=${encodeURIComponent(path)}&data=${encodeURIComponent(b64Query)}`
+    );
+    if (!proxyRes.ok) {
+      throw new Error(`RPC proxy HTTP ${proxyRes.status}`);
+    }
+    const proxyJson = (await proxyRes.json()) as {
+      ok?: boolean;
+      data?: string;
+      error?: string;
+    };
+    if (!proxyJson.ok || !proxyJson.data) {
+      throw new Error(proxyJson.error ?? "Onyx RPC temporarily unavailable");
+    }
+    return decodeBase64(proxyJson.data);
+  }
+
   const endpoints = [ONYX_NETWORK.rpcUrl, ONYX_NETWORK.fallbackRpcUrl];
   let lastErr: unknown = null;
 
@@ -66,7 +86,7 @@ async function abciQuery(path: string, queryData: string): Promise<string> {
           jsonrpc: "2.0",
           id: 1,
           method: "abci_query",
-          params: { path, data: encodeBase64(queryData) },
+          params: { path, data: b64Query },
         }),
       });
       if (!res.ok) {
