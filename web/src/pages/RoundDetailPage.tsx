@@ -5,6 +5,7 @@ import type { RoundProject, RoundSnapshot } from "../domain/presets";
 import { ProjectLeaderboard, type ProjectComparisonRow } from "../components/ProjectLeaderboard";
 import { buildGnowebUrl, ONYX_NETWORK } from "../config/network";
 import { formatGnotFromUgnot } from "../domain/formatGnot";
+import { CopyForAgentButton } from "../components/CopyForAgentButton";
 
 interface RoundDetailPageProps {
   round: RoundSnapshot;
@@ -178,7 +179,8 @@ export function RoundDetailPage({
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <CopyForAgentButton round={round} compact align="right" direction="down" />
           <button
             type="button"
             onClick={() => setShowComparison((v) => !v)}

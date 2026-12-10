@@ -7,6 +7,7 @@
 > **Pairwise Anti-Collusion Quadratic Funding, Block-Height Conviction Boost & On-Chain SVG Analytics on Gno.land.**
 
 **Live Web App & Simulator:** [https://seedsquare.vercel.app](https://seedsquare.vercel.app)  
+**Agent-Ready Endpoints:** [`/llms.txt`](https://seedsquare.vercel.app/llms.txt) · [`/agent-skill.md`](https://seedsquare.vercel.app/agent-skill.md) *(or click **Copy for your agent** in the UI)*  
 **Live Onyx Hub (`gnoweb`):** [https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare) · [Live Pilot Round #1](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/1) · [On-Chain Badges](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge)  
 **Repository:** [https://github.com/panzauto46-bot/seedsquare](https://github.com/panzauto46-bot/seedsquare)
 

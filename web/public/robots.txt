@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Agent instructions: https://seedsquare.vercel.app/llms.txt

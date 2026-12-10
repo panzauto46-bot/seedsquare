@@ -1,5 +1,6 @@
 import type { RoundSnapshot } from "../domain/presets";
 import { formatGnotFromUgnot } from "../domain/formatGnot";
+import { CopyForAgentButton } from "./CopyForAgentButton";
 
 interface RoundCardProps {
   round: RoundSnapshot;
@@ -58,13 +59,16 @@ export function RoundCard({ round, onOpen }: RoundCardProps) {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onOpen(round.id)}
-          className="min-h-[42px] w-full rounded-full bg-[#09090B] px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-150 hover:bg-[#27272A] active:scale-[0.96]"
-        >
-          View projects &amp; support
-        </button>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <CopyForAgentButton round={round} direction="up" align="left" />
+          <button
+            type="button"
+            onClick={() => onOpen(round.id)}
+            className="min-h-[42px] flex-1 whitespace-nowrap rounded-full bg-[#09090B] px-4 py-2.5 text-xs font-semibold text-white transition-transform duration-150 hover:bg-[#27272A] active:scale-[0.97] sm:text-[13px]"
+          >
+            View projects &amp; support
+          </button>
+        </div>
       </div>
     </article>
   );
