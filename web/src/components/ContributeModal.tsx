@@ -38,7 +38,12 @@ export function ContributeModal({ roundId, project, walletAddress, onClose, onSu
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/40 p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Fund ${project.title}`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/40 p-4"
+    >
       <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
