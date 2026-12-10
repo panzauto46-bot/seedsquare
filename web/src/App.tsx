@@ -74,7 +74,7 @@ export default function App() {
   const activeRound = rounds.find((r) => r.id === selectedRoundId) ?? rounds[0];
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#111827]">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#09090B]">
       <Navbar
         route={route}
         onNavigate={setRoute}
@@ -85,7 +85,7 @@ export default function App() {
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
         {walletError && (
-          <div className="mb-6 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs text-[#92400E]">
+          <div className="mb-6 rounded-2xl border border-[#09090B] bg-[#FFFFFF] px-4 py-3 text-xs text-[#09090B]">
             {walletError}
           </div>
         )}

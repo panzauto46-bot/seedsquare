@@ -21,9 +21,9 @@ interface SliderRowProps {
 function SliderRow({ label, hint, valueDisplay, value, min, max, step = 1, onChange }: SliderRowProps) {
   return (
     <label className="block space-y-2">
-      <span className="flex items-baseline justify-between gap-2 text-sm font-medium text-[#111827]">
+      <span className="flex items-baseline justify-between gap-2 text-sm font-medium text-[#09090B]">
         <span>{label}</span>
-        <span className="font-mono-num text-sm font-bold text-[#0E7C66]">{valueDisplay}</span>
+        <span className="font-mono-num text-sm font-bold text-[#09090B]">{valueDisplay}</span>
       </span>
       <input
         type="range"
@@ -34,7 +34,7 @@ function SliderRow({ label, hint, valueDisplay, value, min, max, step = 1, onCha
         onChange={(e) => onChange(Number(e.target.value))}
         className="seed-slider w-full"
       />
-      {hint && <span className="block text-xs text-[#6B7280]">{hint}</span>}
+      {hint && <span className="block text-xs text-[#71717A]">{hint}</span>}
     </label>
   );
 }
@@ -44,8 +44,8 @@ export function SimulatorControls({ scenario, onChange }: SimulatorControlsProps
   const update = (patch: Partial<SimulatorScenario>) => onChange({ ...scenario, ...patch });
 
   return (
-    <section className="space-y-5 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-6">
-      <h2 className="text-lg font-bold text-[#111827]">Adjust inputs</h2>
+    <section className="space-y-5 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6">
+      <h2 className="text-lg font-bold text-[#09090B]">Adjust inputs</h2>
 
       <div className="space-y-5">
         <SliderRow
@@ -79,11 +79,11 @@ export function SimulatorControls({ scenario, onChange }: SimulatorControlsProps
         />
       </div>
 
-      <div className="border-t border-[#E5E7EB] pt-4">
+      <div className="border-t border-[#E4E4E7] pt-4">
         <button
           type="button"
           onClick={() => setShowAdvanced((v) => !v)}
-          className="flex min-h-[36px] w-full items-center justify-between text-xs font-semibold text-[#4B5563] hover:text-[#111827]"
+          className="flex min-h-[36px] w-full items-center justify-between text-xs font-semibold text-[#52525B] hover:text-[#09090B]"
         >
           <span>Advanced settings</span>
           <ChevronDown className={`h-4 w-4 transition-transform duration-150 ${showAdvanced ? "rotate-180" : ""}`} />

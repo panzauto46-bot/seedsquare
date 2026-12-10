@@ -44,15 +44,15 @@ export function ContributeModal({ roundId, project, walletAddress, onClose, onSu
       role="dialog"
       aria-modal="true"
       aria-label={`Support ${project.title}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090B]/45 p-4 backdrop-blur-[2px]"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-6">
+      <div className="w-full max-w-md rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 className="text-lg font-bold text-[#111827]">Support {project.title}</h3>
-            <p className="mt-1 text-xs text-[#6B7280]">Your gift goes directly to the project and unlocks pool matching.</p>
+            <h3 className="text-lg font-bold text-[#09090B]">Support {project.title}</h3>
+            <p className="mt-1 text-xs text-[#71717A]">Your gift goes directly to the project and unlocks pool matching.</p>
           </div>
-          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6]">
+          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-[#71717A] hover:bg-[#F4F4F5]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -65,8 +65,8 @@ export function ContributeModal({ roundId, project, walletAddress, onClose, onSu
               onClick={() => setGnotAmount(amt)}
               className={`font-mono-num flex-1 rounded-lg border py-2 text-xs font-semibold transition-colors duration-150 ${
                 gnotAmount === amt
-                  ? "border-[#0E7C66] bg-[#ECFDF5] text-[#0E7C66]"
-                  : "border-[#E5E7EB] bg-[#FFFFFF] text-[#374151] hover:bg-[#F9FAFB]"
+                  ? "border-[#09090B] bg-[#09090B] text-white"
+                  : "border-[#E4E4E7] bg-[#FFFFFF] text-[#3F3F46] hover:bg-[#FAFAFA]"
               }`}
             >
               {amt} GNOT
@@ -74,7 +74,7 @@ export function ContributeModal({ roundId, project, walletAddress, onClose, onSu
           ))}
         </div>
 
-        <label className="mt-4 block text-xs font-medium text-[#374151]">
+        <label className="mt-4 block text-xs font-medium text-[#3F3F46]">
           Custom amount (GNOT)
           <input
             type="number"
@@ -82,30 +82,30 @@ export function ContributeModal({ roundId, project, walletAddress, onClose, onSu
             step="0.5"
             value={gnotAmount}
             onChange={(e) => setGnotAmount(e.target.value)}
-            className="font-mono-num mt-1.5 w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2.5 text-sm text-[#111827]"
+            className="font-mono-num mt-1.5 w-full rounded-xl border border-[#D4D4D8] px-3.5 py-2.5 text-sm text-[#09090B]"
           />
         </label>
 
         {!walletAddress && (
-          <p className="mt-3 rounded-xl bg-[#FFFBEB] px-3.5 py-2.5 text-xs text-[#92400E]">
+          <p className="mt-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-2.5 text-xs text-[#52525B]">
             Connect your wallet in the top bar first to send a transaction.
           </p>
         )}
         {statusMsg && (
-          <p className="font-mono-num mt-3 break-all rounded-xl bg-[#F3F4F6] px-3.5 py-2.5 text-xs text-[#111827]">
+          <p className="font-mono-num mt-3 break-all rounded-xl bg-[#F4F4F5] px-3.5 py-2.5 text-xs text-[#09090B]">
             {statusMsg}
           </p>
         )}
 
         <div className="mt-5 flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="min-h-[40px] rounded-full border border-[#D1D5DB] px-4 text-sm font-medium text-[#374151]">
+          <button type="button" onClick={onClose} className="min-h-[40px] rounded-full border border-[#D4D4D8] px-4 text-sm font-medium text-[#3F3F46]">
             Cancel
           </button>
           <button
             type="button"
             disabled={busy || !walletAddress}
             onClick={handleConfirm}
-            className="min-h-[40px] rounded-full bg-[#0E7C66] px-5 text-sm font-semibold text-white transition-transform duration-150 hover:bg-[#0B6654] active:scale-[0.96] disabled:opacity-50"
+            className="min-h-[40px] rounded-full bg-[#09090B] px-5 text-sm font-semibold text-white transition-transform duration-150 hover:bg-[#27272A] active:scale-[0.96] disabled:opacity-40"
           >
             {busy ? "Confirming..." : `Send ${gnotAmount} GNOT`}
           </button>

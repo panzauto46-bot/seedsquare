@@ -73,7 +73,7 @@ export function RoundDetailPage({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#4B5563] hover:text-[#111827]"
+          className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#52525B] hover:text-[#09090B]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to rounds
@@ -83,66 +83,66 @@ export function RoundDetailPage({
           href={buildGnowebUrl(ONYX_NETWORK.seedsquareRealmPath, `round/${round.id}`)}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#D1D5DB] bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#111827] hover:bg-[#F9FAFB]"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#D4D4D8] bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#09090B] hover:bg-[#F4F4F5]"
         >
           View on-chain gnoweb SVG
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>
 
-      <section className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-6">
+      <section className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
-            <h1 className="text-2xl font-bold text-[#111827] sm:text-3xl">{round.title}</h1>
-            <p className="mt-1.5 text-sm text-[#4B5563]">{round.description}</p>
+            <h1 className="text-2xl font-bold text-[#09090B] sm:text-3xl">{round.title}</h1>
+            <p className="mt-1.5 text-sm text-[#52525B]">{round.description}</p>
           </div>
           {canFinalize && (
             <button
               type="button"
               onClick={handleFinalize}
-              className="min-h-[40px] rounded-full bg-[#111827] px-5 text-sm font-semibold text-white active:scale-[0.96]"
+              className="min-h-[40px] rounded-full bg-[#09090B] px-5 text-sm font-semibold text-white active:scale-[0.96]"
             >
               Finalize round
             </button>
           )}
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E5E7EB] pt-5 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E4E4E7] pt-5 sm:grid-cols-4">
           <div>
-            <span className="text-xs text-[#6B7280]">Matching pool</span>
-            <div className="font-mono-num mt-0.5 text-base font-bold text-[#111827]">
+            <span className="text-xs text-[#71717A]">Matching pool</span>
+            <div className="font-mono-num mt-0.5 text-base font-bold text-[#09090B]">
               {formatGnotFromUgnot(round.matchingPool, 0)} GNOT
             </div>
           </div>
           <div>
-            <span className="text-xs text-[#6B7280]">Round blocks</span>
-            <div className="font-mono-num mt-0.5 text-base font-bold text-[#111827]">
+            <span className="text-xs text-[#71717A]">Round blocks</span>
+            <div className="font-mono-num mt-0.5 text-base font-bold text-[#09090B]">
               {round.startBlock.toLocaleString()}–{round.endBlock.toLocaleString()}
             </div>
           </div>
           <div>
-            <span className="text-xs text-[#6B7280]">Early supporter bonus</span>
-            <div className="font-mono-num mt-0.5 text-base font-bold text-[#0E7C66]">
+            <span className="text-xs text-[#71717A]">Early supporter bonus</span>
+            <div className="font-mono-num mt-0.5 text-base font-bold text-[#09090B]">
               Up to +{round.convictionMaxBPS / 100}%
             </div>
           </div>
           <div>
-            <span className="text-xs text-[#6B7280]">Status</span>
-            <div className="mt-0.5 text-base font-bold text-[#111827]">{round.status}</div>
+            <span className="text-xs text-[#71717A]">Status</span>
+            <div className="mt-0.5 text-base font-bold text-[#09090B]">{round.status}</div>
           </div>
         </div>
 
         {txNotice && (
-          <p className="font-mono-num mt-4 break-all rounded-xl bg-[#F3F4F6] px-4 py-2.5 text-xs">{txNotice}</p>
+          <p className="font-mono-num mt-4 break-all rounded-xl bg-[#F4F4F5] px-4 py-2.5 text-xs">{txNotice}</p>
         )}
       </section>
 
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-[#111827]">Projects in this round</h2>
+        <h2 className="text-lg font-bold text-[#09090B]">Projects in this round</h2>
         <button
           type="button"
           onClick={() => setShowComparison((v) => !v)}
-          className="min-h-[34px] rounded-full border border-[#E5E7EB] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#4B5563] hover:text-[#111827]"
+          className="min-h-[34px] rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#52525B] hover:text-[#09090B]"
         >
           {showComparison ? "Hide Standard QF column" : "Compare with Standard QF"}
         </button>

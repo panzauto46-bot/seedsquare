@@ -41,8 +41,8 @@ export function SimulatorPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-xl">
-          <h1 className="text-2xl font-bold text-[#111827] sm:text-3xl">Matching Simulator</h1>
-          <p className="mt-1 text-sm text-[#4B5563]">
+          <h1 className="text-2xl font-bold text-[#09090B] sm:text-3xl">Matching Simulator</h1>
+          <p className="mt-1 text-sm text-[#52525B]">
             Pick a preset or move the sliders to see how SeedSquare protects community funds.
           </p>
         </div>
@@ -58,8 +58,8 @@ export function SimulatorPage() {
               }}
               className={`min-h-[38px] rounded-full border px-4 text-xs font-semibold transition-colors duration-150 active:scale-[0.96] ${
                 activePreset === p.id
-                  ? "border-[#111827] bg-[#111827] text-white"
-                  : "border-[#E5E7EB] bg-[#FFFFFF] text-[#374151] hover:bg-[#F9FAFB]"
+                  ? "border-[#09090B] bg-[#09090B] text-white"
+                  : "border-[#E4E4E7] bg-[#FFFFFF] text-[#3F3F46] hover:bg-[#F4F4F5]"
               }`}
             >
               {p.label}

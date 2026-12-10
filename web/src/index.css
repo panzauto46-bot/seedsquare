@@ -24,7 +24,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #0E7C66;
+    outline: 2px solid #09090B;
     outline-offset: 2px;
   }
 }
@@ -39,7 +39,7 @@ input[type="range"].seed-slider {
   appearance: none;
   height: 6px;
   border-radius: 999px;
-  background: #E5E7EB;
+  background: #E4E4E7;
   cursor: pointer;
 }
 
@@ -49,9 +49,9 @@ input[type="range"].seed-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #0E7C66;
+  background: #09090B;
   border: 2px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 1px 4px rgba(9, 9, 11, 0.25);
   transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -63,7 +63,7 @@ input[type="range"].seed-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #0E7C66;
+  background: #09090B;
   border: 2px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 1px 4px rgba(9, 9, 11, 0.25);
 }
