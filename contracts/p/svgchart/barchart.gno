@@ -17,14 +17,14 @@ func BarChart(title string, items []BarItem, width int, accentHex string) string
 	if width < 420 {
 		width = 680
 	}
-	accent := safeHexColor(accentHex, "#0E7C66")
+	accent := safeHexColor(accentHex, "#09090B")
 	titleEsc := EscapeXML(truncateText(title, 64))
 
 	if len(items) == 0 {
 		return `<svg xmlns="http://www.w3.org/2000/svg" width="` + strconv.Itoa(width) +
 			`" height="110" viewBox="0 0 ` + strconv.Itoa(width) + ` 110">` +
-			`<rect width="100%" height="100%" rx="12" fill="#FAF8F5" stroke="#E2DDD5"/>` +
-			`<text x="24" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#18181B">` +
+			`<rect width="100%" height="100%" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>` +
+			`<text x="24" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#09090B">` +
 			titleEsc + `</text>` +
 			`<text x="24" y="72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#71717A">No projects registered in this round yet.</text>` +
 			`</svg>`
@@ -51,9 +51,9 @@ func BarChart(title string, items []BarItem, width int, accentHex string) string
 
 	var b strings.Builder
 	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" width="` + strconv.Itoa(width) + `" height="` + strconv.Itoa(height) + `" viewBox="0 0 ` + strconv.Itoa(width) + ` ` + strconv.Itoa(height) + `">`)
-	b.WriteString(`<rect width="100%" height="100%" rx="12" fill="#FAF8F5" stroke="#E2DDD5"/>`)
-	b.WriteString(`<text x="24" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#18181B">` + titleEsc + `</text>`)
-	b.WriteString(`<rect x="24" y="45" width="10" height="10" rx="2" fill="#94A3B8"/><text x="39" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#52525B">Direct</text>`)
+	b.WriteString(`<rect width="100%" height="100%" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>`)
+	b.WriteString(`<text x="24" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#09090B">` + titleEsc + `</text>`)
+	b.WriteString(`<rect x="24" y="45" width="10" height="10" rx="2" fill="#A1A1AA"/><text x="39" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#52525B">Direct</text>`)
 	b.WriteString(`<rect x="92" y="45" width="10" height="10" rx="2" fill="` + accent + `"/><text x="107" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#52525B">Pairwise Matched</text>`)
 
 	for i, it := range items {
@@ -77,10 +77,10 @@ func BarChart(title string, items []BarItem, width int, accentHex string) string
 		label := EscapeXML(truncateText(it.Label, 20))
 		valText := EscapeXML(formatUgnot(d) + " + " + formatUgnot(m))
 
-		b.WriteString(`<text x="24" y="` + strconv.Itoa(y+22) + `" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#18181B">` + label + `</text>`)
-		b.WriteString(`<rect x="` + strconv.Itoa(labelW+16) + `" y="` + strconv.Itoa(y+8) + `" width="` + strconv.Itoa(barAreaW) + `" height="20" rx="4" fill="#EAE6DF"/>`)
+		b.WriteString(`<text x="24" y="` + strconv.Itoa(y+22) + `" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#09090B">` + label + `</text>`)
+		b.WriteString(`<rect x="` + strconv.Itoa(labelW+16) + `" y="` + strconv.Itoa(y+8) + `" width="` + strconv.Itoa(barAreaW) + `" height="20" rx="4" fill="#F4F4F5"/>`)
 		if dPx > 0 {
-			b.WriteString(`<rect x="` + strconv.Itoa(labelW+16) + `" y="` + strconv.Itoa(y+8) + `" width="` + strconv.Itoa(dPx) + `" height="20" rx="4" fill="#94A3B8"/>`)
+			b.WriteString(`<rect x="` + strconv.Itoa(labelW+16) + `" y="` + strconv.Itoa(y+8) + `" width="` + strconv.Itoa(dPx) + `" height="20" rx="4" fill="#A1A1AA"/>`)
 		}
 		if mPx > 0 {
 			b.WriteString(`<rect x="` + strconv.Itoa(labelW+16+dPx) + `" y="` + strconv.Itoa(y+8) + `" width="` + strconv.Itoa(mPx) + `" height="20" rx="4" fill="` + accent + `"/>`)

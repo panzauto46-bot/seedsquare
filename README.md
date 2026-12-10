@@ -1,6 +1,18 @@
+<p align="left">
+  <img src="docs/assets/logo.svg" alt="SeedSquare logo" width="56" height="56" />
+</p>
+
 # SeedSquare
 
 > **Pairwise Anti-Collusion Quadratic Funding, Block-Height Conviction Boost & On-Chain SVG Analytics on Gno.land.**
+
+**Live Web App & Simulator:** [https://panzauto46-bot.github.io/seedsquare/](https://panzauto46-bot.github.io/seedsquare/)  
+**Repository:** [https://github.com/panzauto46-bot/seedsquare](https://github.com/panzauto46-bot/seedsquare)
+
+<p align="center">
+  <img src="docs/assets/home-preview.png" alt="SeedSquare Zero-Scroll Monochrome Hub" width="49%" />
+  <img src="docs/assets/simulator-preview.png" alt="SeedSquare Pairwise QF Matching Simulator" width="49%" />
+</p>
 
 **SeedSquare** solves two core failure modes of open-source and community capital allocation:
 1. **Whale Monopoly:** A single large donor cannot hijack a matching pool (`1 donor = 0 matching`).

@@ -96,7 +96,7 @@ func renderRoundDetail(roundID uint64) string {
 	}
 
 	chartTitle := r.Title + " — Live Allocation"
-	chartSVG := svgchart.BarChart(chartTitle, bars, 720, "#0E7C66")
+	chartSVG := svgchart.BarChart(chartTitle, bars, 720, "#09090B")
 	b.WriteString(svgchart.FormatMarkdownEmbed("Round Allocation Chart", chartSVG) + "\n\n")
 
 	b.WriteString("## Projects\n\n")
