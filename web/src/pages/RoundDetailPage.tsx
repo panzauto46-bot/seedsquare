@@ -3,26 +3,27 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { computeAllocation, MODE_PAIRWISE_QF, MODE_STANDARD_QF } from "../domain/allocationEngine";
 import type { RoundProject, RoundSnapshot } from "../domain/presets";
 import { ProjectLeaderboard, type ProjectComparisonRow } from "../components/ProjectLeaderboard";
-import { ContributeModal } from "../components/ContributeModal";
 import { buildGnowebUrl, ONYX_NETWORK } from "../config/network";
 import { formatGnotFromUgnot } from "../domain/formatGnot";
 
 interface RoundDetailPageProps {
   round: RoundSnapshot;
   walletAddress: string | null;
-  onBack: () => void;
   onContribute: (roundId: number, projectId: number, gnotAmount: number) => Promise<string>;
   onFinalize: (roundId: number) => Promise<string>;
 }
 
+const QUICK_AMOUNTS = ["1", "5", "10", "25"];
+
 export function RoundDetailPage({
   round,
   walletAddress,
-  onBack,
   onContribute,
   onFinalize,
 }: RoundDetailPageProps) {
-  const [activeProject, setActiveProject] = useState<RoundProject | null>(null);
+  const [selectedProject, setSelectedProject] = useState<RoundProject | null>(null);
+  const [gnotAmount, setGnotAmount] = useState("10");
+  const [busy, setBusy] = useState(false);
   const [showComparison, setShowComparison] = useState(false);
   const [txNotice, setTxNotice] = useState<string | null>(null);
 
@@ -67,100 +68,157 @@ export function RoundDetailPage({
     }
   };
 
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+  const handleSend = async () => {
+    if (!selectedProject) {
+      return;
+    }
+    const parsed = Number(gnotAmount);
+    if (!Number.isFinite(parsed) || parsed < 0.1) {
+      setTxNotice("Minimum contribution is 0.1 GNOT.");
+      return;
+    }
+    setBusy(true);
+    setTxNotice(null);
+    try {
+      const hash = await onContribute(round.id, selectedProject.id, parsed);
+      setTxNotice(`Confirmed: ${hash}`);
+    } catch (err) {
+      setTxNotice(err instanceof Error ? err.message : "Transaction failed.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (selectedProject) {
+    return (
+      <div className="space-y-5">
         <button
           type="button"
-          onClick={onBack}
-          className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#52525B] hover:text-[#09090B]"
+          onClick={() => {
+            setSelectedProject(null);
+            setTxNotice(null);
+          }}
+          className="inline-flex min-h-[34px] items-center gap-1.5 text-xs font-semibold text-[#52525B] hover:text-[#09090B]"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back to rounds
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to project list
         </button>
 
-        <a
-          href={buildGnowebUrl(ONYX_NETWORK.seedsquareRealmPath, `round/${round.id}`)}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#D4D4D8] bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#09090B] hover:bg-[#F4F4F5]"
-        >
-          View on-chain gnoweb SVG
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-      </div>
+        <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-5">
+          <h3 className="text-base font-bold text-[#09090B]">Support {selectedProject.title}</h3>
+          <p className="mt-1 text-xs text-[#52525B]">{selectedProject.summary}</p>
 
-      <section className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-2xl">
-            <h1 className="text-2xl font-bold text-[#09090B] sm:text-3xl">{round.title}</h1>
-            <p className="mt-1.5 text-sm text-[#52525B]">{round.description}</p>
+          <div className="mt-4 flex gap-2">
+            {QUICK_AMOUNTS.map((amt) => (
+              <button
+                key={amt}
+                type="button"
+                onClick={() => setGnotAmount(amt)}
+                className={`font-mono-num flex-1 rounded-lg border py-2 text-xs font-semibold transition-colors ${
+                  gnotAmount === amt
+                    ? "border-[#09090B] bg-[#09090B] text-white"
+                    : "border-[#E4E4E7] bg-[#FFFFFF] text-[#3F3F46] hover:bg-[#F4F4F5]"
+                }`}
+              >
+                {amt} GNOT
+              </button>
+            ))}
           </div>
+
+          <label className="mt-4 block text-xs font-medium text-[#3F3F46]">
+            Custom amount (GNOT)
+            <input
+              type="number"
+              min="0.1"
+              step="0.5"
+              value={gnotAmount}
+              onChange={(e) => setGnotAmount(e.target.value)}
+              className="font-mono-num mt-1 w-full rounded-xl border border-[#D4D4D8] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#09090B]"
+            />
+          </label>
+
+          {!walletAddress && (
+            <p className="mt-3 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#52525B]">
+              Connect your wallet in the top bar first to send a transaction.
+            </p>
+          )}
+          {txNotice && (
+            <p className="font-mono-num mt-3 break-all rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#09090B]">
+              {txNotice}
+            </p>
+          )}
+
+          <div className="mt-5 flex justify-end gap-2">
+            <button
+              type="button"
+              disabled={busy || !walletAddress}
+              onClick={handleSend}
+              className="min-h-[40px] rounded-full bg-[#09090B] px-5 text-sm font-semibold text-white transition-transform duration-150 hover:bg-[#27272A] active:scale-[0.96] disabled:opacity-40"
+            >
+              {busy ? "Confirming..." : `Send ${gnotAmount} GNOT`}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 text-xs">
+        <div className="flex flex-wrap items-center gap-4">
+          <span>
+            Pool: <strong className="font-mono-num text-[#09090B]">{formatGnotFromUgnot(round.matchingPool, 0)} GNOT</strong>
+          </span>
+          <span>
+            Blocks: <strong className="font-mono-num text-[#09090B]">{round.startBlock.toLocaleString()}–{round.endBlock.toLocaleString()}</strong>
+          </span>
+          <span>
+            Early bonus: <strong className="font-mono-num text-[#09090B]">+{round.convictionMaxBPS / 100}%</strong>
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowComparison((v) => !v)}
+            className="min-h-[30px] rounded-full border border-[#D4D4D8] bg-[#FFFFFF] px-3 font-medium text-[#52525B] hover:text-[#09090B]"
+          >
+            {showComparison ? "Hide Standard QF" : "Compare Standard QF"}
+          </button>
+          <a
+            href={buildGnowebUrl(ONYX_NETWORK.seedsquareRealmPath, `round/${round.id}`)}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-[30px] items-center gap-1 rounded-full border border-[#D4D4D8] bg-[#FFFFFF] px-3 font-semibold text-[#09090B] hover:bg-[#F4F4F5]"
+          >
+            gnoweb SVG
+            <ExternalLink className="h-3 w-3" />
+          </a>
           {canFinalize && (
             <button
               type="button"
               onClick={handleFinalize}
-              className="min-h-[40px] rounded-full bg-[#09090B] px-5 text-sm font-semibold text-white active:scale-[0.96]"
+              className="min-h-[30px] rounded-full bg-[#09090B] px-3 font-semibold text-white active:scale-[0.96]"
             >
-              Finalize round
+              Finalize
             </button>
           )}
         </div>
-
-        <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E4E4E7] pt-5 sm:grid-cols-4">
-          <div>
-            <span className="text-xs text-[#71717A]">Matching pool</span>
-            <div className="font-mono-num mt-0.5 text-base font-bold text-[#09090B]">
-              {formatGnotFromUgnot(round.matchingPool, 0)} GNOT
-            </div>
-          </div>
-          <div>
-            <span className="text-xs text-[#71717A]">Round blocks</span>
-            <div className="font-mono-num mt-0.5 text-base font-bold text-[#09090B]">
-              {round.startBlock.toLocaleString()}–{round.endBlock.toLocaleString()}
-            </div>
-          </div>
-          <div>
-            <span className="text-xs text-[#71717A]">Early supporter bonus</span>
-            <div className="font-mono-num mt-0.5 text-base font-bold text-[#09090B]">
-              Up to +{round.convictionMaxBPS / 100}%
-            </div>
-          </div>
-          <div>
-            <span className="text-xs text-[#71717A]">Status</span>
-            <div className="mt-0.5 text-base font-bold text-[#09090B]">{round.status}</div>
-          </div>
-        </div>
-
-        {txNotice && (
-          <p className="font-mono-num mt-4 break-all rounded-xl bg-[#F4F4F5] px-4 py-2.5 text-xs">{txNotice}</p>
-        )}
-      </section>
-
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-[#09090B]">Projects in this round</h2>
-        <button
-          type="button"
-          onClick={() => setShowComparison((v) => !v)}
-          className="min-h-[34px] rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#52525B] hover:text-[#09090B]"
-        >
-          {showComparison ? "Hide Standard QF column" : "Compare with Standard QF"}
-        </button>
       </div>
+
+      {txNotice && (
+        <p className="font-mono-num break-all rounded-xl bg-[#F4F4F5] px-4 py-2 text-xs">{txNotice}</p>
+      )}
 
       <ProjectLeaderboard
         rows={rows}
         roundStatus={round.status}
         showComparison={showComparison}
-        onFundProject={setActiveProject}
-      />
-
-      <ContributeModal
-        roundId={round.id}
-        project={activeProject}
-        walletAddress={walletAddress}
-        onClose={() => setActiveProject(null)}
-        onSubmit={onContribute}
+        onFundProject={(proj) => {
+          setTxNotice(null);
+          setSelectedProject(proj);
+        }}
       />
     </div>
   );

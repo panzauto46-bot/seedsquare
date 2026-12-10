@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Navbar, type AppRoute } from "./components/Navbar";
+import { Navbar, type ActiveModal } from "./components/Navbar";
+import { ModalShell } from "./components/ModalShell";
+import { HowItWorksModal } from "./components/HowItWorksModal";
 import { fetchAllRounds } from "./chain/onyxRpcClient";
 import { PREVIEW_ROUND_SNAPSHOT, type RoundSnapshot } from "./domain/presets";
 import { callRealmMethod, connectAdena } from "./wallet/adenaWallet";
@@ -11,7 +13,7 @@ import { CreateManagePage } from "./pages/CreateManagePage";
 import { BadgesPage } from "./pages/BadgesPage";
 
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>("home");
+  const [activeModal, setActiveModal] = useState<ActiveModal>("none");
   const [rounds, setRounds] = useState<RoundSnapshot[]>([PREVIEW_ROUND_SNAPSHOT]);
   const [chainSource, setChainSource] = useState<"onyx" | "preview">("preview");
   const [selectedRoundId, setSelectedRoundId] = useState<number>(1);
@@ -74,47 +76,89 @@ export default function App() {
   const activeRound = rounds.find((r) => r.id === selectedRoundId) ?? rounds[0];
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#09090B]">
+    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#09090B]">
       <Navbar
-        route={route}
-        onNavigate={setRoute}
+        activeModal={activeModal}
+        onOpenModal={setActiveModal}
         walletAddress={walletAddress}
         chainSource={chainSource}
         onConnectWallet={handleConnect}
       />
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-6 sm:px-6">
         {walletError && (
-          <div className="mb-6 rounded-2xl border border-[#09090B] bg-[#FFFFFF] px-4 py-3 text-xs text-[#09090B]">
+          <div className="mb-4 rounded-2xl border border-[#09090B] bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#09090B]">
             {walletError}
           </div>
         )}
 
-        {route === "home" && (
-          <HomePage
-            rounds={rounds}
-            onOpenRound={(id) => {
-              setSelectedRoundId(id);
-              setRoute("round");
-            }}
-            onOpenSimulator={() => setRoute("simulator")}
-          />
-        )}
-        {route === "round" && activeRound && (
+        <HomePage
+          rounds={rounds}
+          onOpenRound={(id) => {
+            setSelectedRoundId(id);
+            setActiveModal("round");
+          }}
+          onOpenSimulator={() => setActiveModal("simulator")}
+          onOpenHowItWorks={() => setActiveModal("how")}
+        />
+      </main>
+
+      <ModalShell
+        open={activeModal === "how"}
+        title="How SeedSquare works"
+        subtitle="Quadratic funding + pairwise anti-collusion enforced on Gno.land"
+        maxWidthClass="max-w-2xl"
+        onClose={() => setActiveModal("none")}
+      >
+        <HowItWorksModal onOpenSimulator={() => setActiveModal("simulator")} />
+      </ModalShell>
+
+      <ModalShell
+        open={activeModal === "round" && Boolean(activeRound)}
+        title={activeRound?.title ?? "Funding Round"}
+        subtitle={activeRound?.description}
+        maxWidthClass="max-w-4xl"
+        onClose={() => setActiveModal("none")}
+      >
+        {activeRound && (
           <RoundDetailPage
             round={activeRound}
             walletAddress={walletAddress}
-            onBack={() => setRoute("home")}
             onContribute={handleContribute}
             onFinalize={handleFinalize}
           />
         )}
-        {route === "simulator" && <SimulatorPage />}
-        {route === "manage" && (
-          <CreateManagePage walletAddress={walletAddress} onRefreshRounds={loadRounds} />
-        )}
-        {route === "badges" && <BadgesPage walletAddress={walletAddress} />}
-      </main>
+      </ModalShell>
+
+      <ModalShell
+        open={activeModal === "simulator"}
+        title="Matching Simulator"
+        subtitle="Adjust inputs or pick a preset to compare Standard QF vs. SeedSquare."
+        maxWidthClass="max-w-4xl"
+        onClose={() => setActiveModal("none")}
+      >
+        <SimulatorPage />
+      </ModalShell>
+
+      <ModalShell
+        open={activeModal === "manage"}
+        title="Launch or Manage"
+        subtitle="Submit a project, start a round, or claim payouts."
+        maxWidthClass="max-w-xl"
+        onClose={() => setActiveModal("none")}
+      >
+        <CreateManagePage walletAddress={walletAddress} onRefreshRounds={loadRounds} />
+      </ModalShell>
+
+      <ModalShell
+        open={activeModal === "badges"}
+        title="Proof Badges"
+        subtitle="Early Seed (1+ GNOT), Tavern Patron (10+ GNOT), or Funded Builder."
+        maxWidthClass="max-w-3xl"
+        onClose={() => setActiveModal("none")}
+      >
+        <BadgesPage walletAddress={walletAddress} />
+      </ModalShell>
     </div>
   );
 }

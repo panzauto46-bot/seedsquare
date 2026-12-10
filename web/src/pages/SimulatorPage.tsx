@@ -38,37 +38,28 @@ export function SimulatorPage() {
   }, [scenario]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-xl">
-          <h1 className="text-2xl font-bold text-[#09090B] sm:text-3xl">Matching Simulator</h1>
-          <p className="mt-1 text-sm text-[#52525B]">
-            Pick a preset or move the sliders to see how SeedSquare protects community funds.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {STORY_PRESETS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => {
-                setActivePreset(p.id);
-                setScenario(p.scenario);
-              }}
-              className={`min-h-[38px] rounded-full border px-4 text-xs font-semibold transition-colors duration-150 active:scale-[0.96] ${
-                activePreset === p.id
-                  ? "border-[#09090B] bg-[#09090B] text-white"
-                  : "border-[#E4E4E7] bg-[#FFFFFF] text-[#3F3F46] hover:bg-[#F4F4F5]"
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
+    <div className="space-y-5">
+      <div className="flex flex-wrap gap-2">
+        {STORY_PRESETS.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            onClick={() => {
+              setActivePreset(p.id);
+              setScenario(p.scenario);
+            }}
+            className={`min-h-[36px] rounded-full border px-4 text-xs font-semibold transition-colors duration-150 active:scale-[0.96] ${
+              activePreset === p.id
+                ? "border-[#09090B] bg-[#09090B] text-white"
+                : "border-[#E4E4E7] bg-[#FFFFFF] text-[#3F3F46] hover:bg-[#F4F4F5]"
+            }`}
+          >
+            {p.label}
+          </button>
+        ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[310px_1fr]">
         <SimulatorControls
           scenario={scenario}
           onChange={(next) => {
