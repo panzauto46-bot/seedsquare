@@ -1,0 +1,21 @@
+# Dependencies & build outputs
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Local secrets & environment
+*.env
+*.env.local
+*.key
+.gnokey/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Local Gno example dependencies mirror for offline Windows gno test
+contracts/_deps/
+
+# Internal non-English planning documents (kept local)
+PRD.md
+docs/superpowers/
