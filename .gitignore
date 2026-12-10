@@ -2,6 +2,8 @@
 web/node_modules/
 web/dist/
 web/.vite/
+video/node_modules/
+video/out/
 *.tsbuildinfo
 
 # Local secrets & environment
