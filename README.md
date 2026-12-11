@@ -8,7 +8,8 @@
 
 **Live Web App & Simulator:** [https://seedsquare.vercel.app](https://seedsquare.vercel.app)  
 **Agent-Ready Endpoints:** [`/llms.txt`](https://seedsquare.vercel.app/llms.txt) · [`/agent-skill.md`](https://seedsquare.vercel.app/agent-skill.md) *(or click **Copy for your agent** in the UI)*  
-**Live Onyx Hub (`gnoweb`):** [https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare) · [Live Pilot Round #1](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/1) · [On-Chain Badges](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge)  
+**Gno.land Mainnet (`gnoland-1`):** [https://gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare](https://gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare) (`gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare`) · [GPAS Status](https://gpas.gno.land)  
+**Live Onyx Hub (`onyx-1` `gnoweb`):** [https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare) · [Live Pilot Round #1](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare:round/1) · [On-Chain Badges](https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge)  
 **Repository:** [https://github.com/panzauto46-bot/seedsquare](https://github.com/panzauto46-bot/seedsquare)
 
 <p align="center">
@@ -71,7 +72,7 @@ With a `1,000 GNOT` matching pool, `PairwiseM = 10 GNOT`, and `ConvictionMaxBPS 
 ```
 Runs:
 - `gno test -v ./p/qfmath ./p/svgchart ./r/seedsquare ./r/seedbadge` (**45 Gno tests**)
-- `npx vitest run` (**6 BigInt parity tests**)
+- `npx vitest run` (**9 Vitest tests**: 6 BigInt parity + 3 agent prompt tests)
 - `npx tsc --noEmit` + `npm run build`
 
 ### 2. Run Locally (`gnodev` + Web App)

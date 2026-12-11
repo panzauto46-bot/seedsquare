@@ -1,3 +1,15 @@
+export const MAINNET_NETWORK = {
+  chainId: "gnoland-1",
+  rpcUrl: "https://rpc.gno.land",
+  explorerBaseUrl: "https://gno.land",
+  appBaseUrl: "https://seedsquare.vercel.app",
+  llmsTxtUrl: "https://seedsquare.vercel.app/llms.txt",
+  qfmathPackagePath: "gno.land/p/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/qfmath",
+  svgchartPackagePath: "gno.land/p/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/svgchart",
+  seedsquareRealmPath: "gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare",
+  seedbadgeRealmPath: "gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge",
+} as const;
+
 export const ONYX_NETWORK = {
   chainId: "onyx-1",
   rpcUrl: "https://rpc.onyx.testnets.gno.land",
@@ -12,10 +24,18 @@ export const ONYX_NETWORK = {
   seedbadgeRealmPath: "gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge",
 } as const;
 
-export function buildGnowebUrl(realmPath: string, subPath = ""): string {
+function buildExplorerUrl(baseUrl: string, realmPath: string, subPath = ""): string {
   const cleanRealm = realmPath.replace(/^gno\.land/, "");
   if (!subPath) {
-    return `${ONYX_NETWORK.explorerBaseUrl}${cleanRealm}`;
+    return `${baseUrl}${cleanRealm}`;
   }
-  return `${ONYX_NETWORK.explorerBaseUrl}${cleanRealm}:${subPath}`;
+  return `${baseUrl}${cleanRealm}:${subPath}`;
+}
+
+export function buildGnowebUrl(realmPath: string, subPath = ""): string {
+  return buildExplorerUrl(ONYX_NETWORK.explorerBaseUrl, realmPath, subPath);
+}
+
+export function buildMainnetGnowebUrl(realmPath: string, subPath = ""): string {
+  return buildExplorerUrl(MAINNET_NETWORK.explorerBaseUrl, realmPath, subPath);
 }

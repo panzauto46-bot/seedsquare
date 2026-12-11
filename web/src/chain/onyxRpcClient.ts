@@ -1,5 +1,7 @@
-import { ONYX_NETWORK } from "../config/network";
+import { MAINNET_NETWORK, ONYX_NETWORK } from "../config/network";
 import { PREVIEW_ROUND_SNAPSHOT, type RoundSnapshot } from "../domain/presets";
+
+export type ChainNetwork = "mainnet" | "onyx";
 
 export interface BadgeRecord {
   id: number;
@@ -12,7 +14,7 @@ export interface BadgeRecord {
 }
 
 export interface ChainLoadResult {
-  source: "onyx" | "preview";
+  source: ChainNetwork | "preview";
   rounds: RoundSnapshot[];
   errorNote?: string;
 }
@@ -53,12 +55,12 @@ function parseGnoUintResult(raw: string): number {
   return Number(match[1]);
 }
 
-async function abciQuery(path: string, queryData: string): Promise<string> {
+async function abciQuery(path: string, queryData: string, net: ChainNetwork = "onyx"): Promise<string> {
   const b64Query = encodeBase64(queryData);
 
   if (typeof window !== "undefined" && window.location.protocol === "https:") {
     const proxyRes = await fetch(
-      `/api/onyx-rpc?path=${encodeURIComponent(path)}&data=${encodeURIComponent(b64Query)}`
+      `/api/onyx-rpc?net=${net}&path=${encodeURIComponent(path)}&data=${encodeURIComponent(b64Query)}`
     );
     if (!proxyRes.ok) {
       throw new Error(`RPC proxy HTTP ${proxyRes.status}`);
@@ -69,12 +71,15 @@ async function abciQuery(path: string, queryData: string): Promise<string> {
       error?: string;
     };
     if (!proxyJson.ok || !proxyJson.data) {
-      throw new Error(proxyJson.error ?? "Onyx RPC temporarily unavailable");
+      throw new Error(proxyJson.error ?? `${net} RPC temporarily unavailable`);
     }
     return decodeBase64(proxyJson.data);
   }
 
-  const endpoints = [ONYX_NETWORK.rpcUrl, ONYX_NETWORK.fallbackRpcUrl];
+  const endpoints =
+    net === "mainnet"
+      ? [MAINNET_NETWORK.rpcUrl]
+      : [ONYX_NETWORK.rpcUrl, ONYX_NETWORK.fallbackRpcUrl];
   let lastErr: unknown = null;
 
   for (const rpc of endpoints) {
@@ -104,36 +109,47 @@ async function abciQuery(path: string, queryData: string): Promise<string> {
       lastErr = err;
     }
   }
-  throw lastErr instanceof Error ? lastErr : new Error("Onyx RPC query failed");
+  throw lastErr instanceof Error ? lastErr : new Error(`${net} RPC query failed`);
 }
 
-export async function queryQevalString(expr: string): Promise<string> {
-  const raw = await abciQuery("vm/qeval", expr);
+export async function queryQevalString(expr: string, net: ChainNetwork = "onyx"): Promise<string> {
+  const raw = await abciQuery("vm/qeval", expr, net);
   return parseGnoStringResult(raw);
 }
 
-export async function queryQevalUint(expr: string): Promise<number> {
-  const raw = await abciQuery("vm/qeval", expr);
+export async function queryQevalUint(expr: string, net: ChainNetwork = "onyx"): Promise<number> {
+  const raw = await abciQuery("vm/qeval", expr, net);
   return parseGnoUintResult(raw);
+}
+
+async function fetchRoundsFromNetwork(net: ChainNetwork): Promise<RoundSnapshot[]> {
+  const realmPath =
+    net === "mainnet" ? MAINNET_NETWORK.seedsquareRealmPath : ONYX_NETWORK.seedsquareRealmPath;
+  const count = await queryQevalUint(`${realmPath}.GetRoundCount()`, net);
+  if (count === 0) {
+    return [];
+  }
+  const rounds: RoundSnapshot[] = [];
+  for (let id = count; id >= 1; id--) {
+    const jsonStr = await queryQevalString(`${realmPath}.GetRoundJSON(${id})`, net);
+    rounds.push(JSON.parse(jsonStr) as RoundSnapshot);
+  }
+  return rounds;
 }
 
 export async function fetchAllRounds(): Promise<ChainLoadResult> {
   try {
-    const count = await queryQevalUint(`${ONYX_NETWORK.seedsquareRealmPath}.GetRoundCount()`);
-    if (count === 0) {
-      return {
-        source: "onyx",
-        rounds: [],
-      };
+    const mainnetRounds = await fetchRoundsFromNetwork("mainnet");
+    if (mainnetRounds.length > 0) {
+      return { source: "mainnet", rounds: mainnetRounds };
     }
-    const rounds: RoundSnapshot[] = [];
-    for (let id = count; id >= 1; id--) {
-      const jsonStr = await queryQevalString(
-        `${ONYX_NETWORK.seedsquareRealmPath}.GetRoundJSON(${id})`
-      );
-      rounds.push(JSON.parse(jsonStr) as RoundSnapshot);
-    }
-    return { source: "onyx", rounds };
+  } catch {
+    // Fall back to Onyx Testnet while mainnet realm is inert or unseeded
+  }
+
+  try {
+    const onyxRounds = await fetchRoundsFromNetwork("onyx");
+    return { source: "onyx", rounds: onyxRounds };
   } catch (err) {
     return {
       source: "preview",
@@ -147,12 +163,26 @@ export async function fetchBadgesByOwner(owner: string): Promise<BadgeRecord[]> 
   if (!owner) {
     return [];
   }
+  const safeAddr = owner.replace(/[^a-zA-Z0-9]/g, "");
   try {
-    const safeAddr = owner.replace(/[^a-zA-Z0-9]/g, "");
-    const jsonStr = await queryQevalString(
-      `${ONYX_NETWORK.seedbadgeRealmPath}.GetBadgesByOwnerJSON("${safeAddr}")`
+    const mainnetJson = await queryQevalString(
+      `${MAINNET_NETWORK.seedbadgeRealmPath}.GetBadgesByOwnerJSON("${safeAddr}")`,
+      "mainnet"
     );
-    return JSON.parse(jsonStr) as BadgeRecord[];
+    const mainnetBadges = JSON.parse(mainnetJson) as BadgeRecord[];
+    if (mainnetBadges.length > 0) {
+      return mainnetBadges;
+    }
+  } catch {
+    // Fall back to Onyx Testnet badges
+  }
+
+  try {
+    const onyxJson = await queryQevalString(
+      `${ONYX_NETWORK.seedbadgeRealmPath}.GetBadgesByOwnerJSON("${safeAddr}")`,
+      "onyx"
+    );
+    return JSON.parse(onyxJson) as BadgeRecord[];
   } catch {
     return [];
   }

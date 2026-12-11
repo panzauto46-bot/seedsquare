@@ -1,4 +1,27 @@
-# SeedSquare Deployments & Onyx Testnet Runbook
+# SeedSquare Deployments — Gno.land Mainnet & Onyx Testnet
+
+## Gno.land Mainnet (`gnoland-1`) Deployment Record
+
+**Target Network:** Gno.land Mainnet (`gnoland-1`)  
+**RPC Endpoint:** `https://rpc.gno.land/`  
+**Web / Explorer (`gnoweb`):** `https://gno.land`  
+**GPAS Package Status:** `https://gpas.gno.land`  
+**Deployer Namespace:** `g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh` *(same key as Onyx Testnet)*  
+
+All 4 SeedSquare modules were published to Gno.land Mainnet (`gnoland-1`) via `MsgAddPackage` in strict dependency order:
+
+| Order | Module | Mainnet Path & `gnoweb` URL | `MsgAddPackage` TX Hash / Block | GPAS Pipeline |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `contracts/p/qfmath` | `https://gno.land/p/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/qfmath` | `g+kDgeX850j/8nS2OKR3zeO6MzqxKn+EBDMN8bDOfcw=` (Block `2215333`) | `MsgAddPackage` confirmed (GPAS queue) |
+| 2 | `contracts/p/svgchart` | `https://gno.land/p/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/svgchart` | `4Tc80GlxIl5b3i6GrPLqdKVHuVJfddVS8Z0Pr4LTfuY=` (Block `2215335`) | GPAS passed (`enabling` / auto-queue) |
+| 3 | `contracts/r/seedsquare` | `https://gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare` | `LD2e1ZUK0Hh0wHkoIVUW4AyoBnmhu6JXpeUO5mOwwT0=` (Block `2215337`) | `MsgAddPackage` confirmed (GPAS queue) |
+| 4 | `contracts/r/seedbadge` | `https://gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedbadge` | `8BplNfYvWgKB9uYXIbQ4rslOnZ8A1wseY/qAOAQVWY4=` (Block `2215339`) | `MsgAddPackage` confirmed (GPAS queue) |
+
+> **GPAS & Mainnet Seeding Note:** Gno.land Mainnet uses `inert` package submission with automatic **GPAS** verification (`https://gpas.gno.land`). Once all 4 modules transition to `live` on GPAS, run `.\scripts\seed-mainnet.ps1` (which includes an automatic pre-flight `vm/qrender` check) to initialize Mainnet Pilot Round #1. The web app (`https://seedsquare.vercel.app`) queries Mainnet first and automatically falls back to Onyx Testnet until Mainnet rounds are live.
+
+---
+
+## Onyx Testnet (`onyx-1`) — Live Interactive Demo
 
 **Target Network:** Gno.land Onyx Testnet (`onyx-1`)  
 **RPC Endpoint:** `https://rpc.onyx.testnets.gno.land` (Fallback: `https://rpc.latest.testnets.gno.land:443`)  

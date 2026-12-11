@@ -5,7 +5,7 @@ import { HowItWorksModal } from "./components/HowItWorksModal";
 import { fetchAllRounds } from "./chain/onyxRpcClient";
 import { PREVIEW_ROUND_SNAPSHOT, type RoundSnapshot } from "./domain/presets";
 import { callRealmMethod, connectAdena } from "./wallet/adenaWallet";
-import { buildGnowebUrl, ONYX_NETWORK } from "./config/network";
+import { buildGnowebUrl, buildMainnetGnowebUrl, MAINNET_NETWORK, ONYX_NETWORK } from "./config/network";
 import { HomePage } from "./pages/HomePage";
 import { RoundDetailPage } from "./pages/RoundDetailPage";
 import { SimulatorPage } from "./pages/SimulatorPage";
@@ -15,7 +15,7 @@ import { BadgesPage } from "./pages/BadgesPage";
 export default function App() {
   const [activeModal, setActiveModal] = useState<ActiveModal>("none");
   const [rounds, setRounds] = useState<RoundSnapshot[]>([PREVIEW_ROUND_SNAPSHOT]);
-  const [chainSource, setChainSource] = useState<"onyx" | "preview">("preview");
+  const [chainSource, setChainSource] = useState<"mainnet" | "onyx" | "preview">("preview");
   const [selectedRoundId, setSelectedRoundId] = useState<number>(1);
   const [walletAddress, setWalletAddress] = useState<string | null>(null);
   const [walletError, setWalletError] = useState<string | null>(null);
@@ -105,15 +105,23 @@ export default function App() {
 
       <footer className="border-t border-[#E4E4E7] bg-[#FAFAFA]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[#71717A] sm:px-6">
-          <span>SeedSquare · Gno.land Onyx Testnet (onyx-1)</span>
+          <span>SeedSquare · Gno.land Mainnet (gnoland-1) & Onyx (onyx-1)</span>
           <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={buildMainnetGnowebUrl(MAINNET_NETWORK.seedsquareRealmPath)}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-[#09090B] transition-opacity hover:opacity-75"
+            >
+              Mainnet (gnoweb)
+            </a>
             <a
               href={buildGnowebUrl(ONYX_NETWORK.seedsquareRealmPath)}
               target="_blank"
               rel="noreferrer"
               className="text-[#52525B] transition-colors hover:text-[#09090B]"
             >
-              Onyx Hub (gnoweb)
+              Onyx Hub
             </a>
             <a
               href={buildGnowebUrl(ONYX_NETWORK.seedsquareRealmPath, "round/1")}

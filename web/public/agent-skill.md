@@ -1,19 +1,31 @@
 ---
-name: seedsquare-onyx-agent
-description: Operate, inspect, contribute to, or compose with SeedSquare's Pairwise Anti-Collusion Quadratic Funding protocol on Gno.land Onyx Testnet (`onyx-1`).
+name: seedsquare-agent
+description: Operate, inspect, contribute to, or compose with SeedSquare's Pairwise Anti-Collusion Quadratic Funding protocol on Gno.land Mainnet (`gnoland-1`) and Onyx Testnet (`onyx-1`).
 ---
 
-# SeedSquare Agent Playbook (`onyx-1`)
+# SeedSquare Agent Playbook (`gnoland-1` Mainnet & `onyx-1` Testnet)
 
 Use this playbook when helping a user inspect rounds, support open-source projects, register a project, or compose `qfmath` / `svgchart` inside Gno smart contracts.
 
+## Networks & Canonical Paths
+
+All 4 SeedSquare modules share identical package/realm paths across both networks:
+- **Gno.land Mainnet (`gnoland-1`):** RPC `https://rpc.gno.land:443` · Explorer `https://gno.land` · GPAS `https://gpas.gno.land`
+- **Onyx Testnet (`onyx-1`, active seeded pilot rounds):** RPC `https://rpc.onyx.testnets.gno.land:443` · Explorer `https://onyx.testnets.gno.land`
+
 ## Safety Rule
 
-Never sign or broadcast `gnokey maketx` spending user funds without explicit confirmation of the exact amount, target project ID, and key name.
+Never sign or broadcast `gnokey maketx` spending user funds without explicit confirmation of the exact amount, target project ID, network (`gnoland-1` vs `onyx-1`), and key name.
 
-## 1. Inspect Live Round State
+## 1. Inspect Live Round State (`gnoland-1` or `onyx-1`)
 
 ```sh
+# Mainnet (once GPAS status is live)
+gnokey query -remote https://rpc.gno.land:443 \
+  -data "gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare.GetRoundCount()" \
+  vm/qeval
+
+# Onyx Testnet (live seeded rounds)
 gnokey query -remote https://rpc.onyx.testnets.gno.land:443 \
   -data "gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare.GetRoundJSON(1)" \
   vm/qeval

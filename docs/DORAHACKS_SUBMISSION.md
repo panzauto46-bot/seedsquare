@@ -1,5 +1,12 @@
 # SeedSquare — DoraHacks Submission Kit
 
+## Mainnet Header (Paste at Top of DoraHacks Details)
+
+```text
+Mainnet deployment link: https://gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare
+Mainnet realm or package path: gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare
+```
+
 Copy-paste these concise, judge-verified fields directly into the **Gnome Tavern Hackathon | Gno.land** submission form on DoraHacks.
 
 ---
@@ -11,6 +18,8 @@ Copy-paste these concise, judge-verified fields directly into the **Gnome Tavern
 Deterministic Pairwise Anti-Collusion Quadratic Funding, Block-Height Conviction Boost & On-Chain SVG Analytics on Gno.land.
 
 ## Live Links (Verified)
+- **Gno.land Mainnet Realm (`gnoland-1`):** https://gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare
+- **Mainnet Package Status (GPAS):** https://gpas.gno.land
 - **Live Web App & Simulator:** https://seedsquare.vercel.app
 - **GitHub Repository:** https://github.com/panzauto46-bot/seedsquare
 - **Live Onyx Realm Hub (`gnoweb`):** https://onyx.testnets.gno.land/r/g1gpcv8awnkmwgfgkaf25tswxwwvd75tkmyasfeh/seedsquare

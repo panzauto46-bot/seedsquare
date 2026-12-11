@@ -8,7 +8,7 @@ interface NavbarProps {
   activeModal: ActiveModal;
   onOpenModal: (modal: ActiveModal) => void;
   walletAddress: string | null;
-  chainSource: "onyx" | "preview";
+  chainSource: "mainnet" | "onyx" | "preview";
   onConnectWallet: () => void;
 }
 
@@ -58,8 +58,12 @@ export function Navbar({
 
         <div className="flex items-center gap-2.5">
           <span className="hidden items-center gap-1.5 text-xs font-medium text-[#52525B] sm:inline-flex">
-            <span className={`h-2 w-2 rounded-full ${chainSource === "onyx" ? "bg-[#09090B]" : "border border-[#09090B] bg-white"}`} />
-            {chainSource === "onyx" ? "Onyx testnet" : "Demo mode"}
+            <span className={`h-2 w-2 rounded-full ${chainSource === "preview" ? "border border-[#09090B] bg-white" : "bg-[#09090B]"}`} />
+            {chainSource === "mainnet"
+              ? "Gno.land mainnet"
+              : chainSource === "onyx"
+                ? "Onyx testnet"
+                : "Demo mode"}
           </span>
 
           <button
